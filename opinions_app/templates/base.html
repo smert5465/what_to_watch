@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Что посмотреть{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a class="header__logo" href="{{ url_for('opinions.index') }}">Что посмотреть</a>
+        <nav class="header__nav">
+            <a class="header__link" href="{{ url_for('opinions.index') }}">Все мнения</a>
+            <a class="header__link" href="{{ url_for('opinions.add_opinion') }}">Добавить мнение</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span class="footer__brand">POP CORN</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — 404{% endblock %}
+
+{% block content %}
+    <h1 class="title">404</h1>
+    <p class="subtitle">Такой страницы нет — возможно, мнение уже удалили.</p>
+    <a class="button" href="{{ url_for('opinions.index') }}">Вернуться на главную</a>
+{% endblock %}
