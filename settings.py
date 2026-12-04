@@ -2,10 +2,12 @@
 
 import os
 
-from dotenv import load_dotenv
+try:  # python-dotenv нужен, чтобы прочитать переменные из файла .env.
+    from dotenv import load_dotenv
 
-# Читаем переменные окружения из файла .env, который лежит рядом с этим файлом.
-load_dotenv()
+    load_dotenv()
+except ImportError:  # Без python-dotenv приложение тоже должно работать.
+    pass
 
 
 class Config(object):

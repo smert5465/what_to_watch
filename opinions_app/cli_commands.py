@@ -30,7 +30,9 @@ def load_opinions_command():
             )
             timestamp = row.get('timestamp')
             if timestamp:
-                opinion.timestamp = datetime.strptime(timestamp, DATETIME_FORMAT)
+                opinion.timestamp = datetime.strptime(
+                    timestamp, DATETIME_FORMAT
+                )
             db.session.add(opinion)
             counter += 1
         db.session.commit()

@@ -18,9 +18,12 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 # Импорты модулей пакета специально расположены в конце файла:
-# все они используют уже созданные объекты app и db.
-# Поэтому эти импорты не поднимаются наверх — иначе получится циклический импорт.
-from . import cli_commands, error_handlers, forms, models, views  # noqa: E402,F401
-
-# Регистрируем blueprint с view-функциями.
-app.register_blueprint(views.bp)
+# все они используют уже созданные объекты app и db,
+# поэтому наверх их поднимать нельзя — получится циклический импорт.
+from . import (  # noqa: E402,F401
+    cli_commands,
+    error_handlers,
+    forms,
+    models,
+    views,
+)

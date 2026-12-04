@@ -10,7 +10,7 @@
         <ul class="opinions">
             {% for opinion in opinions %}
                 <li class="opinions__item">
-                    <a class="opinions__link" href="{{ url_for('opinions.opinion_view', index=loop.index0) }}">
+                    <a class="opinions__link" href="{{ url_for('opinion_view', index=loop.index0) }}">
                         <h2 class="opinions__title">{{ loop.index }}. {{ opinion.title }}</h2>
                     </a>
                     <p class="opinions__author">
@@ -25,6 +25,6 @@
         </ul>
     {% else %}
         <p class="empty">Пока никто не оставил мнений. Станьте первым!</p>
-        <a class="button" href="{{ url_for('opinions.add_opinion') }}">Добавить мнение</a>
+        <a class="button" href="{{ url_for('add_opinion') }}">Добавить мнение</a>
     {% endif %}
 {% endblock %}

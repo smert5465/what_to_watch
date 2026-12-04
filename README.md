@@ -1,7 +1,7 @@
 # Что посмотреть
 
 Учебный проект на Flask: сайт, где зрители делятся мнениями о фильмах.
-Приложение собрано из модулей пакета `opinions_app`, настройки вынесены
+Код разложен по модулям пакета `opinions_app`, настройки вынесены
 в `settings.py`, а секреты — в `.env`.
 
 ## Структура проекта
@@ -19,11 +19,13 @@ what_to_watch/
 │   ├── error_handlers.py   # обработчики ошибок 404 и 500
 │   ├── forms.py            # формы WTForms
 │   ├── models.py           # модель Opinion
-│   └── views.py            # view-функции (Blueprint)
+│   └── views.py            # view-функции
 ├── backup/
 │   └── opinions_app.py     # резервная копия исходного монолитного файла
 ├── .env                    # переменные окружения (не попадает в git)
+├── .flaskenv               # FLASK_APP для команды flask
 ├── .gitignore
+├── conftest.py             # корень проекта в sys.path для тестов
 ├── opinions.csv            # данные для загрузки мнений
 ├── README.md
 ├── requirements.txt
@@ -52,8 +54,20 @@ flask run
 | --- | --- |
 | `/` | последние 10 мнений |
 | `/opinions/<index>` | страница отдельного мнения |
-| `/opinions/random` | переход на случайное мнение |
 | `/add` | форма добавления мнения |
+
+## Как связаны модули
+
+`opinions_app/__init__.py` создаёт `app` (Flask), `db` (SQLAlchemy) и `migrate`
+(Flask-Migrate), подключает настройки из `settings.py`. Модули пакета
+импортируются **в конце** этого файла: они используют уже созданные `app` и `db`,
+а импорт наверху дал бы циклическую зависимость.
+
+- `models.py` — модель `Opinion` (`db.Model`);
+- `forms.py` — `OpinionForm` на Flask-WTF;
+- `views.py` — `index`, `opinion_view`, `add_opinion` (`@app.route`);
+- `error_handlers.py` — `page_not_found` (404) и `internal_error` (500);
+- `cli_commands.py` — команда `flask load_opinions`, читает `opinions.csv`.
 
 ## Настройки
 
@@ -63,4 +77,6 @@ flask run
 - `SQLALCHEMY_DATABASE_URI` — адрес базы данных;
 - `SECRET_KEY` — секретный ключ приложения.
 
-В коде секретов нет, файл `.env` добавлен в `.gitignore`.
+В коде секретов нет, файл `.env` добавлен в `.gitignore`. Если `.env` нет,
+`Config` использует безопасные значения по умолчанию, поэтому приложение
+всё равно запускается.

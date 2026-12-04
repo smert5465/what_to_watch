@@ -1,24 +1,20 @@
 """View-функции приложения."""
 
-import random
+from flask import abort, redirect, render_template, request, url_for
 
-from flask import Blueprint, abort, redirect, render_template, request, url_for
-
-from . import db
+from . import app, db
 from .forms import OpinionForm
 from .models import Opinion
 
-bp = Blueprint('opinions', __name__)
 
-
-@bp.route('/')
+@app.route('/')
 def index():
     """Главная страница: последние мнения о фильмах."""
     opinions = Opinion.query.order_by(Opinion.timestamp.desc()).all()
     return render_template('index.html', opinions=opinions[:10])
 
 
-@bp.route('/opinions/<int:index>')
+@app.route('/opinions/<int:index>')
 def opinion_view(index):
     """Страница отдельного мнения."""
     opinions = Opinion.query.order_by(Opinion.timestamp.desc()).all()
@@ -34,18 +30,7 @@ def opinion_view(index):
     )
 
 
-@bp.route('/opinions/random')
-def random_opinion():
-    """Перебрасывает пользователя на случайное мнение."""
-    last_index = Opinion.query.count() - 1
-    if last_index < 0:
-        # В базе пока нет ни одного мнения — показываем главную страницу.
-        return redirect(url_for('opinions.index'))
-    index = random.randint(0, last_index)
-    return redirect(url_for('opinions.opinion_view', index=index))
-
-
-@bp.route('/add', methods=['GET', 'POST'])
+@app.route('/add', methods=['GET', 'POST'])
 def add_opinion():
     """Добавление нового мнения о фильме."""
     form = OpinionForm()
@@ -58,5 +43,5 @@ def add_opinion():
         )
         db.session.add(opinion)
         db.session.commit()
-        return redirect(url_for('opinions.index'))
+        return redirect(url_for('index'))
     return render_template('add_opinion.html', form=form)

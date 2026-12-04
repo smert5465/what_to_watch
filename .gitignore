@@ -10,10 +10,6 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
-# База данных SQLite
-instance/
-*.sqlite3
-
 # Резервные копии и мусор от редакторов
 *.bak
 .idea/

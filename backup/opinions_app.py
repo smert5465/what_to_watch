@@ -39,11 +39,15 @@ class Opinion(db.Model):
 class OpinionForm(FlaskForm):
     title = StringField(
         'Название фильма',
-        validators=[DataRequired(message='Обязательное поле — заполните его.')],
+        validators=[
+            DataRequired(message='Обязательное поле — заполните его.')
+        ],
     )
     text = TextAreaField(
         'Мнение о фильме',
-        validators=[DataRequired(message='Обязательное поле — заполните его.')],
+        validators=[
+            DataRequired(message='Обязательное поле — заполните его.')
+        ],
     )
     source = URLField('Ссылка на источник', validators=[Optional(), URL()])
     submit = SubmitField('Добавить')
