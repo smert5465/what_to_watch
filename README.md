@@ -22,6 +22,7 @@ what_to_watch/
 │   └── views.py            # view-функции
 ├── backup/
 │   └── opinions_app.py     # резервная копия исходного монолитного файла
+├── opinions_app.py         # старая точка входа (заменена пакетом)
 ├── .env                    # переменные окружения (не попадает в git)
 ├── .flaskenv               # FLASK_APP для команды flask
 ├── .gitignore
