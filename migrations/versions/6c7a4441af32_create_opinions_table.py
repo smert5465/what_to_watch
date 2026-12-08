@@ -1,4 +1,4 @@
-"""create opinions table 
+"""create opinions table
 
 Revision ID: 6c7a4441af32
 Revises:
