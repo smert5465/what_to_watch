@@ -12,5 +12,8 @@ __pycache__/
 
 # Резервные копии и мусор от редакторов
 *.bak
+*.zip
+.pytest_cache/
 .idea/
 .vscode/
+*.rartemp
