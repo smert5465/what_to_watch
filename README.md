@@ -66,7 +66,7 @@ flask run
 
 - `models.py` — модель `Opinion` (`db.Model`);
 - `forms.py` — `OpinionForm` на Flask-WTF;
-- `views.py` — `index`, `opinion_view`, `add_opinion` (`@app.route`);
+- `views.py` — `index`, `opinion_view`, `add_opinion_view` (`@app.route`);
 - `error_handlers.py` — `page_not_found` (404) и `internal_error` (500);
 - `cli_commands.py` — команда `flask load_opinions`, читает `opinions.csv`.
 

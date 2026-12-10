@@ -31,7 +31,7 @@ def opinion_view(index):
 
 
 @app.route('/add', methods=['GET', 'POST'])
-def add_opinion():
+def add_opinion_view():
     """Добавление нового мнения о фильме."""
     form = OpinionForm()
     if form.validate_on_submit():

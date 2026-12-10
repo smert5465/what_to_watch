@@ -70,7 +70,7 @@ def opinion_view(index):
 
 
 @app.route('/add', methods=['GET', 'POST'])
-def add_opinion():
+def add_opinion_view():
     form = OpinionForm()
     if form.validate_on_submit():
         opinion = Opinion(
