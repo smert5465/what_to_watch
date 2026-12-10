@@ -55,7 +55,7 @@ class OpinionForm(FlaskForm):
 
 
 @app.route('/')
-def index():
+def index_view():
     opinions = Opinion.query.order_by(Opinion.timestamp.desc()).all()
     return render_template('index.html', opinions=opinions[:10])
 
@@ -82,7 +82,7 @@ def add_opinion_view():
         )
         db.session.add(opinion)
         db.session.commit()
-        return redirect(url_for('index'))
+        return redirect(url_for('index_view'))
     return render_template('add_opinion.html', form=form)
 
 

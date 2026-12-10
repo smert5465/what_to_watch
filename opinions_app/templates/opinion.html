@@ -25,7 +25,7 @@
         <p class="opinion__share">Ссылка для друзей: {{ request.url }}</p>
 
         <div class="opinion__actions">
-            <a class="button" href="{{ url_for('index') }}">Все мнения</a>
+            <a class="button" href="{{ url_for('index_view') }}">Все мнения</a>
             {% if index + 1 < total %}
                 <a class="button button_secondary" href="{{ url_for('opinion_view', index=index + 1) }}">Хочу другой фильм</a>
             {% endif %}

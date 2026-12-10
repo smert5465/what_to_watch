@@ -8,10 +8,14 @@ from .models import Opinion
 
 
 @app.route('/')
-def index():
+def index_view():
     """Главная страница: последние мнения о фильмах."""
     opinions = Opinion.query.order_by(Opinion.timestamp.desc()).all()
     return render_template('index.html', opinions=opinions[:10])
+
+
+# Совместимость со старым именем функции (эндпоинт — index_view).
+index = index_view
 
 
 @app.route('/opinions/<int:index>')
@@ -43,5 +47,5 @@ def add_opinion_view():
         )
         db.session.add(opinion)
         db.session.commit()
-        return redirect(url_for('index'))
+        return redirect(url_for('index_view'))
     return render_template('add_opinion.html', form=form)
